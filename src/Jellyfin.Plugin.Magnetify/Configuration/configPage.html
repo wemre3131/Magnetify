@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Magnetify</title>
+    <style>
+        #MagnetifyConfigPage .magnetify-shell { max-width: 1180px; }
+        #MagnetifyConfigPage .mf-hero { display:flex; align-items:center; gap:18px; margin:4px 0 22px; padding:22px; border:1px solid rgba(34,211,238,.22); border-radius:18px; background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(244,114,182,.07)); }
+        #MagnetifyConfigPage .mf-logo { width:68px;height:68px;border-radius:16px;box-shadow:0 12px 30px rgba(34,211,238,.12); }
+        #MagnetifyConfigPage .mf-title { margin:0;font-size:28px; }
+        #MagnetifyConfigPage .mf-subtitle { margin:5px 0 0;opacity:.78; }
+        #MagnetifyConfigPage .mf-grid { display:grid;grid-template-columns:minmax(280px,1fr) minmax(260px,.75fr);gap:16px; }
+        #MagnetifyConfigPage .mf-card { border:1px solid rgba(128,128,128,.22);border-radius:14px;padding:16px;margin-bottom:16px;background:rgba(128,128,128,.045); }
+        #MagnetifyConfigPage .mf-card h2 { margin-top:0;font-size:18px; }
+        #MagnetifyConfigPage .mf-row { display:flex;gap:10px;align-items:center;flex-wrap:wrap; }
+        #MagnetifyConfigPage .mf-row .inputContainer { flex:1 1 220px; }
+        #MagnetifyConfigPage .mf-actions { display:flex;gap:8px;flex-wrap:wrap;margin-top:12px; }
+        #MagnetifyConfigPage .mf-stat-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px; }
+        #MagnetifyConfigPage .mf-stat { border-radius:10px;padding:10px;background:rgba(128,128,128,.08); }
+        #MagnetifyConfigPage .mf-stat strong { display:block;font-size:18px; }
+        #MagnetifyConfigPage .mf-stat span { opacity:.68;font-size:12px; }
+        #MagnetifyConfigPage .mf-entry { border-top:1px solid rgba(128,128,128,.16);padding:13px 0; }
+        #MagnetifyConfigPage .mf-entry:first-child { border-top:0; }
+        #MagnetifyConfigPage .mf-entry-head { display:flex;justify-content:space-between;gap:12px;align-items:flex-start; }
+        #MagnetifyConfigPage .mf-entry-name { font-weight:700;word-break:break-word; }
+        #MagnetifyConfigPage .mf-entry-meta { opacity:.68;font-size:12px;margin-top:3px;word-break:break-word; }
+        #MagnetifyConfigPage .mf-status { display:inline-block;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;text-transform:uppercase;background:rgba(128,128,128,.15); }
+        #MagnetifyConfigPage .mf-status-ready { color:#67d9a5;background:rgba(46,204,113,.14); }
+        #MagnetifyConfigPage .mf-status-resolving,#MagnetifyConfigPage .mf-status-awaitingmetadata { color:#67e8f9;background:rgba(34,211,238,.12); }
+        #MagnetifyConfigPage .mf-status-error { color:#fda4af;background:rgba(244,63,94,.13); }
+        #MagnetifyConfigPage .mf-files { margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.10);max-height:180px;overflow:auto;font-size:12px; }
+        #MagnetifyConfigPage .mf-file { display:flex;justify-content:space-between;gap:8px;padding:3px 0; }
+        #MagnetifyConfigPage .mf-file span:first-child { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+        #MagnetifyConfigPage .mf-empty { opacity:.68;padding:12px 0; }
+        #MagnetifyConfigPage details { border-top:1px solid rgba(128,128,128,.16);padding-top:12px;margin-top:12px; }
+        #MagnetifyConfigPage details summary { cursor:pointer;font-weight:700; }
+        #MagnetifyConfigPage .checkboxContainer { margin:10px 0; }
+        #MagnetifyConfigPage .mf-toast { position:fixed;right:24px;bottom:24px;max-width:420px;padding:12px 16px;border-radius:10px;color:#fff;background:#1d293d;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;z-index:1000; }
+        @media (max-width:800px){ #MagnetifyConfigPage .mf-grid{grid-template-columns:1fr;} #MagnetifyConfigPage .mf-stat-grid{grid-template-columns:1fr 1fr 1fr;} }
+    </style>
+</head>
+<body>
+<div id="MagnetifyConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary magnetify-shell">
+            <div class="mf-hero">
+                <svg class="mf-logo" viewBox="0 0 512 512" aria-hidden="true">
+                    <rect width="512" height="512" rx="112" fill="#0B1020"/><rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="8"/>
+                    <path d="M168 142V264C168 316 207 352 256 352C305 352 344 316 344 264V142" fill="none" stroke="#5DE4F4" stroke-width="58" stroke-linecap="round"/>
+                    <rect x="139" y="98" width="58" height="54" rx="18" fill="#22D3EE"/><rect x="315" y="98" width="58" height="54" rx="18" fill="#F472B6"/>
+                    <path d="M231 221L311 261C318 265 318 275 311 279L231 319C223 323 215 317 215 308V232C215 223 223 217 231 221Z" fill="#fff"/>
+                </svg>
+                <div><h1 class="mf-title">Magnetify</h1><p class="mf-subtitle">Magnet links, on-demand playback, and a bounded torrent cache.</p></div>
+            </div>
+
+            <div class="mf-grid">
+                <div>
+                    <div class="mf-card">
+                        <h2>Add a magnet</h2>
+                        <div class="inputContainer"><input is="emby-input" id="mfMagnet" type="text" label="Magnet link" placeholder="magnet:?xt=urn:btih:..."></div>
+                        <div class="mf-row">
+                            <div class="inputContainer"><input is="emby-input" id="mfName" type="text" label="Title override (optional)"></div>
+                            <div class="selectContainer"><select is="emby-select" id="mfKind" label="Presentation"><option value="Auto">Auto detect</option><option value="Movie">Movie</option><option value="Series">Series</option></select></div>
+                        </div>
+                        <div class="mf-actions"><button is="emby-button" type="button" id="mfAdd" class="raised button-submit block"><span>Add and resolve</span></button></div>
+                    </div>
+
+                    <div class="mf-card">
+                        <h2>Magnet library</h2>
+                        <div id="mfEntries"><div class="mf-empty">Loading…</div></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="mf-card">
+                        <h2>Cache and streams</h2>
+                        <div class="mf-stat-grid" id="mfStats">
+                            <div class="mf-stat"><strong id="mfEntryCount">—</strong><span>entries</span></div>
+                            <div class="mf-stat"><strong id="mfCacheSize">—</strong><span>cached</span></div>
+                            <div class="mf-stat"><strong id="mfStreamCount">—</strong><span>readers</span></div>
+                        </div>
+                        <div class="mf-actions"><button is="emby-button" type="button" id="mfSync"><span>Sync all</span></button><button is="emby-button" type="button" id="mfEvict"><span>Evict cache</span></button><button is="emby-button" type="button" id="mfLibraries"><span>Create libraries</span></button></div>
+                    </div>
+
+                    <form id="MagnetifyConfigForm">
+                        <div class="mf-card">
+                            <h2>Libraries and URLs</h2>
+                            <div class="inputContainer"><input is="emby-input" id="mfLibraryRoot" name="LibraryRoot" type="text" label="Library root" placeholder="/srv/media/Magnetify"></div>
+                            <div class="inputContainer"><input is="emby-input" id="mfPublicUrl" name="PublicBaseUrl" type="text" label="Public Jellyfin URL" placeholder="https://jellyfin.example.com"></div>
+                            <p class="fieldDescription">Use the public HTTPS address if Jellyfin is accessed outside the local network. A remote app cannot use a <code>127.0.0.1</code> stream URL.</p>
+
+                            <details>
+                                <summary>Cache and BitTorrent settings</summary>
+                                <div class="inputContainer"><input is="emby-input" id="mfCacheDirectory" name="CacheDirectory" type="text" label="Cache directory (optional)" placeholder="/var/lib/jellyfin/data/Magnetify/cache"></div>
+                                <div class="mf-row">
+                                    <div class="inputContainer"><input is="emby-input" id="mfCacheLimit" name="CacheLimitGigabytes" type="number" min="1" max="10000" label="Cache limit (GB)"></div>
+                                    <div class="inputContainer"><input is="emby-input" id="mfCacheAge" name="CacheMaxAgeHours" type="number" min="1" max="8760" label="Max age (hours)"></div>
+                                </div>
+                                <div class="mf-row">
+                                    <div class="inputContainer"><input is="emby-input" id="mfIdle" name="StreamIdleTimeoutMinutes" type="number" min="1" max="1440" label="Idle timeout (minutes)"></div>
+                                    <div class="inputContainer"><input is="emby-input" id="mfDownloadLimit" name="MaxDownloadRateMbps" type="number" min="0" max="100000" label="Download limit (Mbps, 0 = unlimited)"></div>
+                                </div>
+                                <div class="mf-row">
+                                    <div class="inputContainer"><input is="emby-input" id="mfConnections" name="MaxConnectionsPerTorrent" type="number" min="1" max="500" label="Peer connections"></div>
+                                    <div class="inputContainer"><input is="emby-input" id="mfListenPort" name="ListenPort" type="number" min="0" max="65535" label="Listen port (0 = random)"></div>
+                                </div>
+                                <label class="checkboxContainer"><input is="emby-checkbox" id="mfDht" name="EnableDht" type="checkbox"><span>Enable DHT peer discovery</span></label>
+                                <label class="checkboxContainer"><input is="emby-checkbox" id="mfForwarding" name="EnablePortForwarding" type="checkbox"><span>Enable UPnP/NAT-PMP port forwarding</span></label>
+                                <label class="checkboxContainer"><input is="emby-checkbox" id="mfKeep" name="KeepCompletedTorrents" type="checkbox"><span>Keep completed torrents</span></label>
+                                <label class="checkboxContainer"><input is="emby-checkbox" id="mfSubtitles" name="FetchSidecarSubtitles" type="checkbox"><span>Copy discovered subtitle sidecars</span></label>
+                            </details>
+
+                            <div class="mf-actions"><button is="emby-button" type="submit" class="raised button-submit"><span>Save settings</span></button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="mfToast" class="mf-toast"></div>
+
+    <script type="text/javascript">
+    (function(){
+        'use strict';
+        var pluginId='5a5d6eb8-4357-4de5-ab52-e4194d81c7ee';
+        var page=document.querySelector('#MagnetifyConfigPage');
+        var timer=null;
+
+        function text(id,value){var el=page.querySelector(id);if(el)el.textContent=value==null?'':value;}
+        function value(id,value){var el=page.querySelector(id);if(el)el.value=value==null?'':value;}
+        function checked(id,value){var el=page.querySelector(id);if(el)el.checked=!!value;}
+        function toast(message){var el=page.querySelector('#mfToast');el.textContent=message;el.style.display='block';clearTimeout(toast.hide);toast.hide=setTimeout(function(){el.style.display='none';},4500);}
+        function formatBytes(bytes){if(!bytes)return '0 B';var units=['B','KB','MB','GB','TB'];var i=0,n=Number(bytes);while(n>=1024&&i<units.length-1){n/=1024;i++;}return n.toFixed(i?1:0)+' '+units[i];}
+        function escapeHtml(value){var d=document.createElement('div');d.textContent=value==null?'':String(value);return d.innerHTML;}
+
+        function api(type,path,body){
+            return ApiClient.ajax({type:type,url:ApiClient.getUrl(path),data:body?JSON.stringify(body):undefined,contentType:'application/json',dataType:'json'});
+        }
+
+        function loadConfig(){
+            ApiClient.getPluginConfiguration(pluginId).then(function(config){
+                value('#mfLibraryRoot',config.LibraryRoot); value('#mfPublicUrl',config.PublicBaseUrl); value('#mfCacheDirectory',config.CacheDirectory);
+                value('#mfCacheLimit',config.CacheLimitGigabytes||20); value('#mfCacheAge',config.CacheMaxAgeHours||72); value('#mfIdle',config.StreamIdleTimeoutMinutes||20);
+                value('#mfDownloadLimit',config.MaxDownloadRateMbps||0); value('#mfConnections',config.MaxConnectionsPerTorrent||60); value('#mfListenPort',config.ListenPort||0);
+                checked('#mfDht',config.EnableDht!==false); checked('#mfForwarding',!!config.EnablePortForwarding); checked('#mfKeep',!!config.KeepCompletedTorrents); checked('#mfSubtitles',config.FetchSidecarSubtitles!==false);
+                if(!config.PublicBaseUrl){var origin=(ApiClient.serverAddress&&ApiClient.serverAddress())||window.location.origin;if(origin)value('#mfPublicUrl',origin.replace(/\/$/,''));}
+            });
+        }
+
+        function saveConfig(event){
+            if(event)event.preventDefault();
+            ApiClient.getPluginConfiguration(pluginId).then(function(config){
+                config.LibraryRoot=page.querySelector('#mfLibraryRoot').value.trim();config.PublicBaseUrl=page.querySelector('#mfPublicUrl').value.trim();config.CacheDirectory=page.querySelector('#mfCacheDirectory').value.trim();
+                config.CacheLimitGigabytes=parseInt(page.querySelector('#mfCacheLimit').value,10)||20;config.CacheMaxAgeHours=parseInt(page.querySelector('#mfCacheAge').value,10)||72;config.StreamIdleTimeoutMinutes=parseInt(page.querySelector('#mfIdle').value,10)||20;
+                config.MaxDownloadRateMbps=parseInt(page.querySelector('#mfDownloadLimit').value,10)||0;config.MaxConnectionsPerTorrent=parseInt(page.querySelector('#mfConnections').value,10)||60;config.ListenPort=parseInt(page.querySelector('#mfListenPort').value,10)||0;
+                config.EnableDht=page.querySelector('#mfDht').checked;config.EnablePortForwarding=page.querySelector('#mfForwarding').checked;config.KeepCompletedTorrents=page.querySelector('#mfKeep').checked;config.FetchSidecarSubtitles=page.querySelector('#mfSubtitles').checked;
+                ApiClient.updatePluginConfiguration(pluginId,config).then(function(){toast('Magnetify settings saved');Dashboard.processPluginConfigurationUpdateResult();});
+            });
+        }
+
+        function statusClass(status){return 'mf-status mf-status-'+String(status||'pending').toLowerCase().replace(/[^a-z]/g,'');}
+        function entryName(entry){return entry.SeriesName||entry.MovieTitle||entry.DisplayName||entry.TorrentName||('Magnet '+entry.InfoHash.slice(0,12));}
+
+        function renderEntries(entries){
+            var target=page.querySelector('#mfEntries');
+            if(!entries||!entries.length){target.innerHTML='<div class="mf-empty">No magnets yet. Add one above.</div>';return;}
+            target.innerHTML=entries.map(function(entry){
+                var files=(entry.Files||[]).filter(function(f){return f.Role===1||f.Role==='Video';});
+                var fileHtml=files.slice(0,25).map(function(f){return '<div class="mf-file"><span>'+escapeHtml(f.Path)+'</span><span>'+formatBytes(f.Length)+'</span></div>';}).join('');
+                if(files.length>25)fileHtml+='<div class="mf-file"><span>… '+(files.length-25)+' more</span></div>';
+                return '<div class="mf-entry" data-id="'+entry.Id+'"><div class="mf-entry-head"><div><div class="mf-entry-name">'+escapeHtml(entryName(entry))+'</div><div class="mf-entry-meta">'+escapeHtml(entry.Kind)+' · '+formatBytes(entry.TotalSize)+' · '+escapeHtml(entry.InfoHash.slice(0,16))+'</div></div><span class="'+statusClass(entry.Status)+'">'+escapeHtml(entry.Status)+'</span></div>'+
+                    (entry.Error?' <div class="mf-entry-meta">'+escapeHtml(entry.Error)+'</div>':'')+
+                    (fileHtml?' <div class="mf-files">'+fileHtml+'</div>':'')+
+                    '<div class="mf-actions"><button is="emby-button" type="button" data-action="refresh"><span>Refresh</span></button>'+(entry.Pinned?'':'<button is="emby-button" type="button" data-action="pin"><span>Pin</span></button>')+(entry.DownloadAll?'':'<button is="emby-button" type="button" data-action="download"><span>Download all</span></button>')+'<button is="emby-button" type="button" data-action="clear"><span>Clear cache</span></button><button is="emby-button" type="button" data-action="delete"><span>Delete</span></button></div></div>';
+            }).join('');
+        }
+
+        function loadEntries(){return api('GET','Magnetify/Entries').then(renderEntries).catch(function(){text('#mfEntries','Could not load magnets.');});}
+        function loadStatus(){return api('GET','Magnetify/Status').then(function(status){text('#mfEntryCount',status.EntryCount);text('#mfCacheSize',formatBytes(status.CacheBytes)+' / '+formatBytes(status.CacheLimitBytes));text('#mfStreamCount',status.Engine.StreamReaders);});}
+
+        function addEntry(){
+            var magnet=page.querySelector('#mfMagnet').value.trim();if(!magnet){toast('Paste a magnet link first');return;}
+            page.querySelector('#mfAdd').setAttribute('disabled','disabled');
+            api('POST','Magnetify/Entries',{MagnetUri:magnet,DisplayName:page.querySelector('#mfName').value.trim()||null,Kind:page.querySelector('#mfKind').value,SeriesName:null,Season:null,Pinned:false,DownloadAll:false}).then(function(){
+                page.querySelector('#mfMagnet').value='';page.querySelector('#mfName').value='';toast('Magnet added; resolution has started');loadEntries();loadStatus();
+            }).catch(function(error){toast((error&&error.response&&error.response.error)||'Could not add the magnet');}).finally(function(){page.querySelector('#mfAdd').removeAttribute('disabled');});
+        }
+
+        page.querySelector('#MagnetifyConfigForm').addEventListener('submit',saveConfig);
+        page.querySelector('#mfAdd').addEventListener('click',addEntry);
+        page.querySelector('#mfSync').addEventListener('click',function(){api('POST','Magnetify/Sync').then(function(){toast('Library sync started');loadEntries();});});
+        page.querySelector('#mfEvict').addEventListener('click',function(){api('POST','Magnetify/Cache/Evict').then(function(r){toast('Cache sweep complete: '+formatBytes(r.EvictedBytes)+' evicted');loadStatus();loadEntries();});});
+        page.querySelector('#mfLibraries').addEventListener('click',function(){api('POST','Magnetify/Libraries').then(function(){toast('Magnetify libraries created or updated');});});
+
+        page.querySelector('#mfEntries').addEventListener('click',function(event){var button=event.target.closest('button[data-action]');if(!button)return;var entryEl=button.closest('.mf-entry');if(!entryEl)return;var id=entryEl.getAttribute('data-id');var action=button.getAttribute('data-action');
+            if(action==='delete'&&!confirm('Delete this magnet and its generated library files?'))return;
+            if(action==='refresh')api('POST','Magnetify/Entries/'+id+'/Refresh').then(function(){toast('Refresh started');loadEntries();});
+            if(action==='pin')api('PATCH','Magnetify/Entries/'+id,{Pinned:true}).then(function(){toast('Entry pinned');loadEntries();});
+            if(action==='download')api('PATCH','Magnetify/Entries/'+id,{DownloadAll:true,Pinned:true}).then(function(){toast('Full download started');loadEntries();loadStatus();});
+            if(action==='clear')api('PATCH','Magnetify/Entries/'+id,{DownloadAll:false,Pinned:false}).then(function(){api('POST','Magnetify/Cache/Evict').then(function(){toast('Cache marked for eviction');loadEntries();loadStatus();});});
+            if(action==='delete')api('DELETE','Magnetify/Entries/'+id+'?deleteCache=true').then(function(){toast('Entry deleted');loadEntries();loadStatus();});
+        });
+
+        function start(){loadConfig();loadEntries();loadStatus();clearInterval(timer);timer=setInterval(function(){loadEntries();loadStatus();},5000);}
+        page.addEventListener('pageshow',start);
+        if(page.classList.contains('page'))start();
+    })();
+    </script>
+</div>
+</body>
+</html>

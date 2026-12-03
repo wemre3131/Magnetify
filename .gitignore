@@ -1,0 +1,33 @@
+# .NET build outputs
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / VS Code
+.vs/
+.vscode/*.code-workspace
+
+# Test and coverage
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.cover
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+*.pfx
+*.snk
+
+# Local AI session transcripts
+session-*.md
+
+# Generated release packages
+dist/

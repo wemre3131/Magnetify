@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">Magnetify logo</title>
+  <desc id="desc">A cyan and magenta horseshoe magnet whose opening frames a video play button.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1020"/>
+      <stop offset="0.55" stop-color="#111936"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.50" cy="0.44" r="0.55">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.20"/>
+      <stop offset="0.6" stop-color="#7C3AED" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#0B1020" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="magnet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.48" stop-color="#60A5FA"/>
+      <stop offset="0.52" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="tile">
+      <rect x="16" y="16" width="480" height="480" rx="112"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#halo)"/>
+
+    <!-- subtle technical grid -->
+    <g stroke="#93C5FD" stroke-opacity="0.055" stroke-width="1">
+      <path d="M16 128H496M16 256H496M16 384H496"/>
+      <path d="M128 16V496M256 16V496M384 16V496"/>
+    </g>
+
+    <!-- magnetic field arcs -->
+    <g fill="none" stroke="url(#magnet)" stroke-linecap="round" opacity="0.34">
+      <path d="M118 318C74 276 66 206 104 158" stroke-width="5"/>
+      <path d="M394 318C438 276 446 206 408 158" stroke-width="5"/>
+      <path d="M92 350C34 294 26 192 80 128" stroke-width="3" opacity="0.7"/>
+      <path d="M420 350C478 294 486 192 432 128" stroke-width="3" opacity="0.7"/>
+    </g>
+
+    <!-- horseshoe magnet -->
+    <g filter="url(#softShadow)">
+      <path d="M168 142V264C168 316 207 352 256 352C305 352 344 316 344 264V142"
+            fill="none" stroke="#0B1020" stroke-width="76" stroke-linecap="round"/>
+      <path d="M168 142V264C168 316 207 352 256 352C305 352 344 316 344 264V142"
+            fill="none" stroke="url(#magnet)" stroke-width="58" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M168 142V264C168 316 207 352 256 352C305 352 344 316 344 264V142"
+            fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="12" stroke-linecap="round"/>
+    </g>
+
+    <!-- pole caps -->
+    <rect x="139" y="98" width="58" height="54" rx="18" fill="#22D3EE"/>
+    <rect x="315" y="98" width="58" height="54" rx="18" fill="#F472B6"/>
+    <rect x="139" y="98" width="58" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.28"/>
+    <rect x="315" y="98" width="58" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.22"/>
+
+    <!-- play button -->
+    <g filter="url(#softShadow)">
+      <path d="M231 221L311 261C318 265 318 275 311 279L231 319C223 323 215 317 215 308V232C215 223 223 217 231 221Z"
+            fill="url(#play)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+    </g>
+
+    <!-- spark -->
+    <g fill="#22D3EE">
+      <circle cx="392" cy="120" r="5"/>
+      <circle cx="414" cy="142" r="3" opacity="0.7"/>
+    </g>
+    <g fill="#F472B6">
+      <circle cx="120" cy="120" r="4"/>
+      <circle cx="100" cy="144" r="2.5" opacity="0.7"/>
+    </g>
+  </g>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+</svg>

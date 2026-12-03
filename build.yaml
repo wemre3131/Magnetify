@@ -1,0 +1,29 @@
+---
+name: "Magnetify"
+guid: "5a5d6eb8-4357-4de5-ab52-e4194d81c7ee"
+version: "1.0.0.0"
+targetAbi: "12.4.0.0"
+framework: "net10.0"
+overview: "Play magnet links in Jellyfin with on-demand streaming and bounded disk use"
+description: >
+  Magnetify adds magnet-link movies and anime to native Jellyfin Movies and
+  Shows libraries. It resolves torrent metadata, writes Jellyfin .strm entries,
+  streams requested pieces with HTTP range support, and evicts cached pieces.
+category: "General"
+owner: "wemre3131"
+artifacts:
+  - "Jellyfin.Plugin.Magnetify.dll"
+  - "MonoTorrent.dll"
+  - "MonoTorrent.Client.dll"
+  - "MonoTorrent.Connections.dll"
+  - "MonoTorrent.Dht.dll"
+  - "MonoTorrent.Factories.dll"
+  - "MonoTorrent.Messages.dll"
+  - "MonoTorrent.PiecePicking.dll"
+  - "MonoTorrent.PieceWriter.dll"
+  - "MonoTorrent.PortForwarding.dll"
+  - "MonoTorrent.Trackers.dll"
+  - "MonoTorrent.BEncoding.dll"
+changelog: >
+  1.0.0: Initial public release with movies, series, on-demand streaming,
+  token-protected range endpoints, subtitle sidecars and cache eviction.

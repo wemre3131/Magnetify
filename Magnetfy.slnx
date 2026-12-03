@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Jellyfin.Plugin.Magnetify/Jellyfin.Plugin.Magnetify.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Jellyfin.Plugin.Magnetify.Tests/Jellyfin.Plugin.Magnetify.Tests.csproj" />
+  </Folder>
+</Solution>
