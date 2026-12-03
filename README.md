@@ -9,8 +9,8 @@
 
 A Jellyfin 12 plugin that turns BitTorrent magnet links into native Movies and Shows library entries, streams requested pieces on demand, and automatically limits cached disk usage.
 
-[![Build](https://github.com/wemre3131/Magentify/actions/workflows/build.yaml/badge.svg)](https://github.com/wemre3131/Magentify/actions/workflows/build.yaml)
-[![Tests](https://github.com/wemre3131/Magentify/actions/workflows/test.yaml/badge.svg)](https://github.com/wemre3131/Magentify/actions/workflows/test.yaml)
+[![Build](https://github.com/wemre3131/Magnetify/actions/workflows/build.yaml/badge.svg)](https://github.com/wemre3131/Magnetify/actions/workflows/build.yaml)
+[![Tests](https://github.com/wemre3131/Magnetify/actions/workflows/test.yaml/badge.svg)](https://github.com/wemre3131/Magnetify/actions/workflows/test.yaml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Jellyfin](https://img.shields.io/badge/Jellyfin-12.4%2B-00A4DC.svg)](https://jellyfin.org)
 
@@ -186,7 +186,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Please do not submit magnet URIs or copy
 After the GitHub release and `manifest.json` are published, add this repository URL in Jellyfin:
 
 ```text
-https://raw.githubusercontent.com/wemre3131/Magentify/main/manifest.json
+https://raw.githubusercontent.com/wemre3131/Magnetify/main/manifest.json
 ```
 
 In Jellyfin:
